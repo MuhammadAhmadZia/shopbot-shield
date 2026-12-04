@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shopbot-shield"
+version = "0.1.0"
+description = "Prompt injection guard for store chatbots and AI shopping assistants: blocks instruction overrides, fake discounts, refund tool abuse and data theft, finds indirect injection in reviews and emails, spotlights untrusted content, and checks replies for leaked prompts, rogue links, card numbers and secrets. OWASP LLM Top 10 2026 tagged. No dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Muhammad Ahmad Zia", email = "muhammad.zia@cs.uol.edu.pk" }]
+keywords = ["prompt-injection", "indirect-prompt-injection", "llm-security", "chatbot", "ecommerce", "guardrails", "jailbreak",
+            "spotlighting", "owasp-llm-top-10", "ai-shopping-assistant", "data-exfiltration", "langchain", "fastapi"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+shopbot-shield = "shopbot_shield.cli:main"
+
+[project.urls]
+Homepage = "https://www.ahmadzia.com/tools/shopbot-shield"
+Source = "https://github.com/MuhammadAhmadZia/shopbot-shield"
+Issues = "https://github.com/MuhammadAhmadZia/shopbot-shield/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shopbot_shield"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

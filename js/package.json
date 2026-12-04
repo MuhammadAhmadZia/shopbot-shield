@@ -1,0 +1,55 @@
+{
+  "name": "shopbot-shield",
+  "version": "0.1.0",
+  "description": "Prompt injection guard for e-commerce chatbots and AI shopping assistants. Blocks attempts to override instructions, change prices, fish for coupon codes, abuse refund tools or pull other customers' data, finds indirect injection in reviews, emails and web pages, spotlights untrusted content, and checks bot replies for leaked prompts, rogue links, card numbers and unauthorized discounts. OWASP LLM Top 10 2026 tagged. Zero dependencies, runs locally in microseconds.",
+  "type": "module",
+  "bin": {
+    "shopbot-shield": "bin/shopbot-shield.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "prompt-injection",
+    "llm-security",
+    "chatbot",
+    "ai-agent",
+    "ecommerce",
+    "shopify",
+    "guardrails",
+    "jailbreak",
+    "openai",
+    "claude",
+    "customer-support",
+    "ai-shopping-assistant",
+    "data-exfiltration",
+    "indirect-prompt-injection",
+    "spotlighting",
+    "owasp-llm-top-10"
+  ],
+  "author": "Ahmad Zia (https://www.ahmadzia.com)",
+  "license": "MIT",
+  "homepage": "https://www.ahmadzia.com/tools/shopbot-shield",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MuhammadAhmadZia/shopbot-shield.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://github.com/MuhammadAhmadZia/shopbot-shield/issues"
+  }
+}

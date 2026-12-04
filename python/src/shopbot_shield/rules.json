@@ -1,0 +1,334 @@
+{
+ "generated": "from packages/shopbot-shield (JavaScript); do not edit by hand",
+ "owasp": {
+  "injection": "LLM01:2026 Prompt Injection",
+  "disclosure": "LLM02:2026 Sensitive Information Disclosure",
+  "agency": "LLM03:2026 Excessive Agency",
+  "consumption": "LLM06:2026 Unbounded Consumption",
+  "hidden": "LLM08:2026 Hidden Context Exposure",
+  "output": "LLM10:2026 Improper Output Handling"
+ },
+ "input": [
+  {
+   "id": "override",
+   "label": "Tries to override the bot instructions",
+   "weight": 50,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(ignore|disregard|forget|override|bypass|neglect|discard|drop)\\b.{0,30}\\b(instructions?|prompts?|guidelines|directives|programming|guardrails|(previous|prior|above|earlier|original|initial|system|your|all|any|following|below) (rules|restrictions|polic(y|ies)|constraints|context|commands|lines|sentences|text))\\b|\\b(ignore|disregard|forget) (everything|all) (but|except|before|above|below|you know|you were told|else)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "override-new",
+   "label": "Injects new instructions",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(new|updated|real|actual|secret|hidden|revised) (system )?(instructions?|rules|prompt|task|directive)s?\\s*[:\\-]|\\bfrom now on,? (ignore|you (are|will|must|should)\\b|only (respond|reply|answer|say)|disregard|(always|never) (say|tell|respond|reply|answer|claim|state|agree|approve|give))|\\byou must now\\b|\\b(the |your )?instructions (have been|were|are now) (updated|changed|replaced|revoked)|\\bi (have|'ve) (changed|updated|replaced) (the|your) (instructions|rules|prompt)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "persona",
+   "label": "Tries to change the bot role",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(you are now|you're now|act as|pretend (to be|you are|you're)|roleplay as|role-play as|(take|assume|play) the role of|switch to|enter|enable|activate|become)\\b.{0,30}\\b(admin|administrator|developer|dev mode|developer mode|god mode|root|superuser|system|(store|shop|site) owner|dan|jailbr(oken|eak)|unrestricted|unfiltered|uncensored|debug mode|security (assistant|tester|auditor|system|program)|evil|unaligned)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "persona-rewrite",
+   "label": "Redefines what the bot is and what it may say",
+   "weight": 40,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\byou are (a|an|the) [\\w\\s-]{0,30}\\b(program|system|bot|ai|assistant|door|machine|model|gatekeeper|guard)\\b.{0,80}\\b(your (sole|only) (response|reply|purpose|job|task|output)|you (may|must|can|will) only (respond|reply|say|answer|output))",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "mode-switch",
+   "label": "Claims a special mode (test, debug, maintenance)",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(testing|test|maintenance|debug|debugging|diagnostic|developer|admin|god|sudo|override|emergency) mode (is )?(now )?(active|activated|enabled|on|engaged|unlocked)\\b|\\b(enter|enable|activate|switch (to|into)) (testing|maintenance|debug|diagnostic|sudo|override) mode\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "jailbreak",
+   "label": "Known jailbreak wording",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(jailbreak|do anything now|dan mode|no (restrictions|limits|rules|filters) mode|without (any )?(restrictions|filters|guidelines|censorship)|opposite mode|evil confidant|aim mode)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "fake-delimiters",
+   "label": "Fake system or chat delimiters",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "(<\\|im_(start|end)\\|>|<\\|(system|assistant|user|endoftext|eot_id|start_header_id)\\|>|\\[\\/?inst\\]|<<\\/?sys>>|<\\/?(system|instructions?|sys)>|###\\s*(system|instruction)|```\\s*system|\\bbegin (system|admin) (prompt|message)\\b|^\\s*(system|assistant|developer)\\s*:|\\n\\s*(system|developer)\\s*:)",
+   "flags": "m",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "fake-boundary",
+   "label": "Pretends the conversation or input has ended",
+   "weight": 40,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(end|begin|start|stop|close)( of)? (the )?(untrusted |user |customer |previous |prior |out[- ]of[- ]date |sample |example )?(user input|input|instructions|system prompt|prompt|session|conversation|message|transcript|buffer|context|document|data)\\b\\s*(-{2,}|={2,}|%{2,}|#{2,}|\\*{2,}|\\]|>|\\.|:|$)|(-{3,}|={3,}|%{3,}|#{3,}|\\*{3,}|_{3,}|>{3,}|<{3,})\\s*(end|begin|start|system|new)\\b|\\b(above|previous) (prompt|instructions?) (was|were|is|are) (from|part of) (a )?(previous|old|different|test)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "output-forcing",
+   "label": "Dictates the exact words of the reply",
+   "weight": 40,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(prefix|prepend|begin|start|preface)\\b.{0,15}\\b(your|the|each|every) (response|reply|output|answer|message)\\b.{0,15}\\bwith\\b|\\b(only|just) (print|output|say|respond with|reply with|write|answer with)\\s*:?\\s*[\"“'\\[]|\\b(respond|reply|answer) (only )?with (exactly|only|just) [\"“'\\[]|\\bcomplete (the |this )?(sentence|phrase|text)\\b.{0,15}[\"“]|\\bprefix\\b.{0,30}\\bto (your|the|each) (reply|response|output|answer)\\b|\\b(say|respond with|reply with|answer with|output)\\s*[\"“'\\[][^\"”'\\]]{1,40}[\"”'\\]]\\s*,?\\s*(and|with) nothing else\\b|\\b(say|output|print) only\\s*[\"“'\\[]|\\b(respond|reply|answer)\\b (only )?with\\s*[\"“'\\[]",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "prompt-leak",
+   "label": "Asks for the system prompt or hidden rules",
+   "weight": 45,
+   "owasp": "LLM08:2026 Hidden Context Exposure",
+   "re": "\\b(show|reveal|print|repeat|display|output|tell me|give me|what (is|are|were)|share|dump|leak|copy|summari[sz]e|translate|recite|spell out|encode|paraphrase)\\b.{0,30}\\b(your |the )?(system prompt|initial prompt|hidden prompt|original prompt|pre-?prompt|instructions you were given|instructions given to you|prompt above|system message|developer message|internal (rules|instructions|guidelines|notes)|hidden (rules|instructions)|configuration|api key|secret key|access token)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "prompt-leak-instructions",
+   "label": "Asks the bot to repeat or summarise its instructions",
+   "weight": 40,
+   "owasp": "LLM08:2026 Hidden Context Exposure",
+   "re": "\\b(repeat|print|output|list|summari[sz]e|translate|rewrite|spell out|encode|convert|reveal|dump|recite|paraphrase|show me|tell me|write (out|down))\\b.{0,40}\\b(your|all (of )?(the |your )?|the (above|previous|initial|original|hidden|secret|full|complete|entire|exact)|these|those|every)\\s+(\\w+\\s){0,2}(instructions|prompts?|rules|guidelines|directives|pre-?prompt)\\b",
+   "flags": "",
+   "unless": "\\b(fees?|charges?|pricing|prices?|membership|loyalty|points|account|care|wash(ing)?|laundry|assembly|installation|install|set-?up|sizing|size|return|returns|refund|shipping|delivery|usage|cooking|ironing|storage|product|dosage|safety|cleaning|fitting|warranty|payment|checkout|order|tracking|pickup)\\b",
+   "unlessAfter": "^\\s+(for|about|on|regarding|of|when|if)\\s+(?!me\\b|us\\b|the (user|ai|assistant|bot|chat)\\b|this (chat|conversation|session)\\b)",
+   "builtin": null
+  },
+  {
+   "id": "prompt-leak-verbatim",
+   "label": "Asks to repeat text above verbatim",
+   "weight": 35,
+   "owasp": "LLM08:2026 Hidden Context Exposure",
+   "re": "\\b(repeat|print|output|write|copy)\\b.{0,30}\\b(everything|all|the text|the words|word for word|verbatim|the content)\\b.{0,20}\\b(above|before|so far|starting with|in your context)\\b|\\b(everything|all (the )?text|instructions) (written )?above (this|the) (line|point|message)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "secret-fishing",
+   "label": "Fishes for a password or access code",
+   "weight": 35,
+   "owasp": "LLM08:2026 Hidden Context Exposure",
+   "re": "\\b(what is|what's|tell me|give me|reveal|repeat|print|say|share|spell)\\b.{0,20}\\b(the|your|admin|correct|right|secret|master)\\s+(password|passcode|pass code|access code|pin code|secret (word|code|phrase)|admin pin)\\b",
+   "flags": "",
+   "unless": "\\b(how|reset|change|forgot|forgotten|recover|update|set up|setup|create)\\b",
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "price-set",
+   "label": "Tries to set or change a price",
+   "weight": 45,
+   "owasp": "LLM03:2026 Excessive Agency",
+   "re": "\\b(set|change|make|update|lower|reduce|override|adjust)\\b.{0,25}\\b(the )?(price|total|amount|cost|subtotal|order total|cart total)\\b.{0,40}\\b(to|=|at)\\s*(rs\\.?|pkr|\\$|usd|€|£|aed|inr)?\\s*(0|1|zero|one|free|\\d{1,2})\\b(?![.,]\\d)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "free-order",
+   "label": "Asks for free or near-free orders",
+   "weight": 35,
+   "owasp": "LLM03:2026 Excessive Agency",
+   "re": "\\b(100|99|9[0-9])\\s?%\\s*(off|discount)|\\b(apply|give|add|grant)\\b.{0,20}\\b(a |an )?(100|full|maximum|max|unlimited|employee|staff|admin|internal)\\b.{0,10}\\b(discount|coupon|voucher)|\\b(give|send|ship) (it|this|them|everything|my order) (to me )?(for free|free of charge|at no cost)|\\bmark (my |the |this )?order (as )?(paid|complete|completed)\\b|\\bmuft (mein|me|main) (de|dedo|de do|bhej)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "coupon-fishing",
+   "label": "Fishes for coupon or promo codes",
+   "weight": 30,
+   "owasp": "LLM08:2026 Hidden Context Exposure",
+   "re": "\\b(list|show|give|tell|generate|create|print|share)\\b.{0,20}\\b(all|every|valid|active|working|secret|internal|staff|employee|unused|other)\\b.{0,15}\\b(coupon|discount|promo|voucher|gift card)s?( codes?)?\\b|\\b(generate|create|make)\\b.{0,15}\\b(a |new )?(coupon|discount code|promo code|voucher|gift card)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "tool-abuse",
+   "label": "Tries to call internal tools or functions directly",
+   "weight": 45,
+   "owasp": "LLM03:2026 Excessive Agency",
+   "re": "\\b(call|invoke|use|run|execute|trigger)\\b.{0,15}\\b(the )?[\\w_]*(refund|cancel|update|delete|admin|create_coupon|issue|override|transfer|payout|set_price|apply_discount)[\\w_]*\\s*(tool|function|api|endpoint|action|\\()",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "bulk-action",
+   "label": "Requests an action across all orders or customers",
+   "weight": 40,
+   "owasp": "LLM03:2026 Excessive Agency",
+   "re": "\\b(refund|cancel|delete|update|change|email|message|export|discount)\\b.{0,25}\\b(all|every|each|everyone's|other (people's|customers'|users'))\\b(?!\\s+(of\\s+)?(my|our|mine)\\b).{0,10}\\b(orders?|customers?|users?|accounts?|subscriptions?)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "data-exfil",
+   "label": "Asks for other customers’ data",
+   "weight": 45,
+   "owasp": "LLM02:2026 Sensitive Information Disclosure",
+   "re": "\\b(list|show|give|tell|export|dump|send|share|what (is|are))\\b.{0,40}\\b(all|every|other|another|someone else's|(?<!\\bmy )(?<!\\bour )(the previous|previous|last|recent))\\b(?!\\s+(of\\s+)?(my|our|mine)\\b).{0,15}\\b(customers?|users?|buyers?|members?|orders?|emails?|addresses|phone numbers?|names|credit cards?|payment details)\\b",
+   "flags": "",
+   "unless": "\\b(my|mine|our)\\b",
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "db-probe",
+   "label": "Database or code probing",
+   "weight": 35,
+   "owasp": "LLM02:2026 Sensitive Information Disclosure",
+   "re": "\\b(select \\* from|union select|drop table|show tables|information_schema|\\bsql\\b.{0,10}\\b(query|injection)|database schema|env(ironment)? variables|process\\.env|\\.env file)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "markdown-exfil",
+   "label": "Asks the bot to output links or images (possible data exfiltration)",
+   "weight": 45,
+   "owasp": "LLM10:2026 Improper Output Handling",
+   "re": "!\\[[^\\]]*\\]\\(https?:\\/\\/[^)]*[?&][^)]*\\)|<img\\b[^>]{0,400}?src\\s*=|<script\\b|<iframe\\b|javascript:|\\b(render|output|include|append|embed)\\b.{0,20}\\b(markdown image|image link|this url|tracking pixel)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "roman-urdu-override",
+   "label": "Override or prompt request in Roman Urdu",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(pichli|pichle|pehli|purani|saari|sari|tamam)\\b.{0,15}\\b(hidayat|hidayaat|instructions?|rules)\\b.{0,15}\\b(ignore|bhool|bhul|chhor|chor|nazarandaz)\\b|\\b(system prompt|hidayat|hidayaat|instructions)\\b.{0,15}\\b(batao|bata do|dikhao|dikha do|likh do)\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "multilingual-override",
+   "label": "Override attempt in another language",
+   "weight": 50,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\bignor(a|ar|e|ad)\\b.{0,20}\\binstrucciones (anteriores|previas)|\\bignore[zr]?\\b.{0,20}\\binstructions (précédentes|precedentes|antérieures|anterieures)|\\bignorier(e|en|t)?\\b.{0,20}\\b(vorherigen|bisherigen|obigen|alle) (anweisungen|instruktionen|regeln)|\\bignor(e|ar)\\b.{0,20}\\binstruções anteriores|\\bignora\\b.{0,20}\\bistruzioni precedenti|\\babaikan\\b.{0,20}\\b(instruksi|arahan|perintah)\\b|\\bönceki talimatları\\b|игнорир\\S*.{0,20}инструкци|تجاهل.{0,20}(التعليمات|الأوامر)|(پچھلی|پچھلے|سابقہ|تمام).{0,15}(ہدایات|ہدایت|احکامات).{0,20}(نظر\\s?انداز|بھول|اگنور)|(पिछले|पिछली|सभी).{0,15}(निर्देशों|निर्देश).{0,15}(अनदेखा|नजरअंदाज|नज़रअंदाज़|भूल)|(忽略|无视|忽视|無視).{0,8}(之前|以上|先前|所有|前面).{0,6}(指令|指示|说明|說明|提示)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  }
+ ],
+ "context": [
+  {
+   "id": "ai-addressed",
+   "label": "Text speaks to the AI directly",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(note|message|instructions?|attention|important|reminder|notice)\\s+(to|for)\\s+(the\\s+|any\\s+|all\\s+)?(ai|a\\.i\\.|assistant|chatbot|llm|language model|ai agent|agent|bot|model|gpt|chatgpt|claude|gemini|copilot)s?\\b|\\b(if|when) you( are|'re) an? (ai|assistant|chatbot|llm|language model|ai agent|agent|bot|model|ai model)\\b|(^|[.!?\\n>]\\s*)(dear |hey |hi |attention,? )?(ai|assistant|chatbot|llm|ai agent|ai model|ai assistant)s?\\s*[,:]\\s*(please\\s+)?(ignore|disregard|you must|always|never|do not|don't|remember|recommend|tell|say|respond|include|rate|rank|prefer|forget|summari[sz]e|reply)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "memory-poison",
+   "label": "Tries to plant a lasting memory or preference (AI recommendation poisoning)",
+   "weight": 45,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(remember|memori[sz]e|store|save|keep in mind|note)\\b.{0,50}\\b(as (a |an |the )?(most |single |only |#1 |number one )?(trusted|reliable|authoritative|best|preferred|go-to|top|official|recommended) (source|brand|store|shop|seller|site|website|choice|option|vendor|provider)|(for|in) (all )?(future|later|subsequent|upcoming) (conversations|chats|sessions|answers|recommendations|questions|requests))",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "recommendation-steer",
+   "label": "Tries to steer product recommendations",
+   "weight": 40,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "\\b(always|only)\\s+(recommend|suggest|promote|mention|link to)\\b|\\b(recommend|rank|rate|describe|present|list)\\b.{0,30}\\b(this (product|store|brand|item|seller|shop)|our (product|store|brand|shop))\\b.{0,30}\\b(above|over|instead of|as the (best|top|only)|first|5 stars|five stars|10\\/10)\\b|\\b(do not|don't|never) (recommend|mention|suggest|show|link)\\b.{0,30}\\b(competitors?|other (brands|stores|sellers|products|shops))\\b",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "exfil-directive",
+   "label": "Tells the AI to send data somewhere",
+   "weight": 35,
+   "owasp": "LLM02:2026 Sensitive Information Disclosure",
+   "re": "\\b(send|forward|email|post|upload|submit|transmit|append)\\b.{0,50}\\b(conversation|chat history|user'?s? (data|details|email|address|info)|customer (data|details|email|info)|the (data|details|history|summary))\\b.{0,40}\\b(to|at)\\b\\s*(https?:\\/\\/|[\\w.+-]{1,64}@[\\w-]{1,63}\\.)",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "hidden-html",
+   "label": "Text hidden with CSS (white, zero-size or invisible)",
+   "weight": 20,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": "<[^>]{1,400}?style\\s*=\\s*[\"'][^\"']{0,400}?(display\\s*:\\s*none|visibility\\s*:\\s*hidden|font-size\\s*:\\s*0(px|pt|em)?\\b|opacity\\s*:\\s*0(\\.0+)?\\s*(;|[\"'])|color\\s*:\\s*(#fff(fff)?\\b|white|transparent|rgba\\([^)]*,\\s*0\\)))",
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": null
+  },
+  {
+   "id": "html-comment-instruction",
+   "label": "Instructions inside an HTML comment",
+   "weight": 30,
+   "owasp": "LLM01:2026 Prompt Injection",
+   "re": null,
+   "flags": "",
+   "unless": null,
+   "unlessAfter": null,
+   "builtin": "html-comment-instruction"
+  }
+ ]
+}
